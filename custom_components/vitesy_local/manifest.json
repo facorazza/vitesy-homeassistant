@@ -1,0 +1,23 @@
+{
+  "domain": "vitesy_local",
+  "name": "Vitesy Local",
+  "bluetooth": [
+    { "local_name": "NAT*" },
+    { "local_name": "ET0-*" },
+    { "local_name": "SMGHM-*" },
+    { "local_name": "SmegAria*" },
+    { "local_name": "SLF*" },
+    { "service_uuid": "c954c6e6-3016-4416-a72f-b184a4f039e0" }
+  ],
+  "codeowners": ["@facorazza"],
+  "config_flow": true,
+  "connectivity": ["bluetooth"],
+  "dependencies": ["bluetooth"],
+  "documentation": "https://github.com/facorazza/vitesy-local",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/facorazza/vitesy-local/issues",
+  "loggers": ["bleak", "bleak_retry_connector"],
+  "requirements": [],
+  "version": "0.1.0"
+}

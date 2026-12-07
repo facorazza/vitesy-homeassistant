@@ -1,0 +1,103 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Set up {name}",
+        "description": "Add this Vitesy device to Home Assistant? The connection is local Bluetooth only.",
+        "data": {
+          "device_type": "Device type"
+        }
+      },
+      "user": {
+        "title": "Add a Vitesy device",
+        "description": "Use automatic Bluetooth discovery when possible. Otherwise enter the device address and model.",
+        "data": {
+          "address": "Bluetooth address",
+          "name": "Name",
+          "device_type": "Device type",
+          "scan_interval": "Poll interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Enter six hexadecimal groups, for example AA:BB:CC:DD:EE:FF."
+    },
+    "abort": {
+      "already_configured": "This device is already configured.",
+      "not_supported": "This Bluetooth device is not a supported Vitesy model."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vitesy Local options",
+        "data": {
+          "scan_interval": "Poll interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperature"
+      },
+      "humidity": {
+        "name": "Humidity"
+      },
+      "co2": {
+        "name": "CO2"
+      },
+      "co": {
+        "name": "CO"
+      },
+      "voc": {
+        "name": "VOC"
+      },
+      "dust": {
+        "name": "Dust"
+      },
+      "fan_speed": {
+        "name": "Fan speed"
+      },
+      "internal_leds": {
+        "name": "Internal LED brightness"
+      },
+      "system_state": {
+        "name": "System state"
+      },
+      "wifi_ssid": {
+        "name": "Wi-Fi SSID"
+      },
+      "wifi_rssi": {
+        "name": "Wi-Fi RSSI"
+      },
+      "wifi_bssid": {
+        "name": "Wi-Fi BSSID"
+      },
+      "firmware": {
+        "name": "Firmware"
+      },
+      "bootloader": {
+        "name": "Bootloader"
+      },
+      "platform_id": {
+        "name": "Platform ID"
+      },
+      "battery_percent": {
+        "name": "Battery"
+      }
+    },
+    "number": {
+      "internal_leds": {
+        "name": "Internal LED brightness"
+      }
+    },
+    "binary_sensor": {
+      "wifi_connected": {
+        "name": "Wi-Fi connected"
+      }
+    }
+  }
+}
