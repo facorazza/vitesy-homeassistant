@@ -1,6 +1,6 @@
 {
-  "domain": "vitesy",
-  "name": "Vitesy",
+  "domain": "vitesy_local",
+  "name": "Vitesy Local",
   "bluetooth": [
     {
       "local_name": "NAT*"
@@ -44,5 +44,5 @@
     "bleak_retry_connector"
   ],
   "requirements": [],
-  "version": "0.2.1"
+  "version": "0.3.0"
 }

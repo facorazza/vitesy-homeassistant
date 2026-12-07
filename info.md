@@ -1,4 +1,4 @@
-# Vitesy
+# Vitesy Local
 
 Local-only Home Assistant integration for Vitesy air purifiers and monitors.
 
