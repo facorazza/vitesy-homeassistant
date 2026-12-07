@@ -1,4 +1,4 @@
-"""Shared entity base for the Vitesy integration."""
+"""Shared entity base for the Vitesy Local integration."""
 
 from __future__ import annotations
 

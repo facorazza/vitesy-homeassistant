@@ -1,4 +1,4 @@
-"""Vitesy: control Vitesy devices over local BLE only."""
+"""Vitesy Local: control Vitesy devices over local BLE only."""
 
 from __future__ import annotations
 

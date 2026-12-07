@@ -1,4 +1,4 @@
-"""Constants for the Vitesy integration."""
+"""Constants for the Vitesy Local integration."""
 
 from __future__ import annotations
 
