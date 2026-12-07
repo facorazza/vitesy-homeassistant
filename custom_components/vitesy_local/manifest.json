@@ -13,10 +13,10 @@
   "config_flow": true,
   "connectivity": ["bluetooth"],
   "dependencies": ["bluetooth"],
-  "documentation": "https://github.com/facorazza/vitesy-local",
+  "documentation": "https://github.com/facorazza/vitesy-homeassistant",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/facorazza/vitesy-local/issues",
+  "issue_tracker": "https://github.com/facorazza/vitesy-homeassistant/issues",
   "loggers": ["bleak", "bleak_retry_connector"],
   "requirements": [],
   "version": "0.1.0"

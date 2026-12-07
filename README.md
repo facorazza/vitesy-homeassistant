@@ -10,7 +10,7 @@ so add it once:
 
 1. Open **HACS → Integrations**.
 2. Open the menu (⋮) and choose **Custom repositories**.
-3. Add `https://github.com/facorazza/vitesy-local` with category **Integration**.
+3. Add `https://github.com/facorazza/vitesy-homeassistant` with category **Integration**.
 4. Search for **Vitesy Local** in HACS and install it.
 5. Restart Home Assistant.
 
