@@ -31,7 +31,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Vitesy Local options",
+        "title": "Vitesy options",
         "data": {
           "scan_interval": "Poll interval (seconds)"
         }

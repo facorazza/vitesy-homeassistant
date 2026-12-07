@@ -1,10 +1,10 @@
-"""Constants for the Vitesy Local integration."""
+"""Constants for the Vitesy integration."""
 
 from __future__ import annotations
 
 from typing import Final
 
-DOMAIN: Final = "vitesy_local"
+DOMAIN: Final = "vitesy"
 
 CONF_ADDRESS: Final = "address"
 CONF_FAMILY: Final = "family"
@@ -22,7 +22,7 @@ MAX_FAN_SPEED: Final = 100
 SERVICE_RAW_REQUEST: Final = "raw_request"
 SERVICE_WIFI_CREDENTIALS: Final = "wifi_credentials"
 
-EVENT_RAW_RESPONSE: Final = "vitesy_local_raw_response"
+EVENT_RAW_RESPONSE: Final = "vitesy_raw_response"
 
 # GATT identifiers shared by every supported device.
 SERVICE_UUID: Final = "c954c6e6-3016-4416-a72f-b184a4f039e0"

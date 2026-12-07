@@ -1,4 +1,4 @@
-"""Config flow for the Vitesy Local integration."""
+"""Config flow for the Vitesy integration."""
 
 from __future__ import annotations
 

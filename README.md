@@ -1,4 +1,4 @@
-# Vitesy Local for Home Assistant
+# Vitesy for Home Assistant
 
 A local-only custom integration for Vitesy BLE devices. It uses Home
 Assistant's Bluetooth stack and never contacts a Vitesy server.
@@ -11,7 +11,7 @@ so add it once:
 1. Open **HACS → Integrations**.
 2. Open the menu (⋮) and choose **Custom repositories**.
 3. Add `https://github.com/facorazza/vitesy-homeassistant` with category **Integration**.
-4. Search for **Vitesy Local** in HACS and install it.
+4. Search for **Vitesy** in HACS and install it.
 5. Restart Home Assistant.
 
 Updates are then delivered through HACS like any other custom integration.
@@ -21,10 +21,10 @@ Updates are then delivered through HACS like any other custom integration.
 Copy the component into your Home Assistant configuration:
 
 ```sh
-cp -r custom_components/vitesy_local /path/to/homeassistant/config/custom_components/
+cp -r custom_components/vitesy /path/to/homeassistant/config/custom_components/
 ```
 
-Restart Home Assistant, then add **Vitesy Local** from **Settings → Devices &
+Restart Home Assistant, then add **Vitesy** from **Settings → Devices &
 services**. Devices advertising a supported name are discovered automatically:
 
 | Advertised prefix | Device |

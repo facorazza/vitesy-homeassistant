@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_DIR = ROOT / "custom_components/vitesy_local"
+PACKAGE_DIR = ROOT / "custom_components/vitesy"
 
 # Load const/protocol without importing the package __init__, which needs Home
 # Assistant to be installed.
@@ -299,15 +299,15 @@ class DecoderTests(unittest.TestCase):
 class PackagingTests(unittest.TestCase):
     def test_manifest_is_loadable(self) -> None:
         manifest = json.loads(
-            (ROOT / "custom_components/vitesy_local/manifest.json").read_text()
+            (ROOT / "custom_components/vitesy/manifest.json").read_text()
         )
-        self.assertEqual(manifest["domain"], "vitesy_local")
+        self.assertEqual(manifest["domain"], "vitesy")
         self.assertTrue(manifest["config_flow"])
         self.assertIn("bluetooth", manifest["dependencies"])
         self.assertTrue(manifest["bluetooth"])
 
     def test_modules_compile(self) -> None:
-        for path in (ROOT / "custom_components/vitesy_local").glob("*.py"):
+        for path in (ROOT / "custom_components/vitesy").glob("*.py"):
             compile(path.read_text(), str(path), "exec")
 
 

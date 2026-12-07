@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_DIR = ROOT / "custom_components/vitesy_local"
+PACKAGE_DIR = ROOT / "custom_components/vitesy"
 
 
 def _module(name: str, **attrs):
