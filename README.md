@@ -95,3 +95,7 @@ python3 -m unittest discover -s tests
   Use the CLI for provisioning and diagnostics.
 - Sensor values are polled; the device also streams them, but the integration
   uses request/response to keep one outstanding command at a time.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -21,6 +21,10 @@
       "service_uuid": "c954c6e6-3016-4416-a72f-b184a4f039e0"
     }
   ],
+  "categories": [
+    "climate.air_purifiers_humidifiers",
+    "sensors.air_quality"
+  ],
   "codeowners": [
     "@facorazza"
   ],
@@ -40,5 +44,5 @@
     "bleak_retry_connector"
   ],
   "requirements": [],
-  "version": "0.2.0"
+  "version": "0.2.1"
 }
