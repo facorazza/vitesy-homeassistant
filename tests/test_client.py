@@ -139,7 +139,6 @@ RESPONSES: dict[int, bytes] = {
     const.Cmd.READ_WIFI_SSID: b"Casa",
     const.Cmd.READ_WIFI_SSID_OVERFLOW: b"",
     const.Cmd.READ_WIFI_BSSID: bytes([0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF]),
-    const.Cmd.REFRESH_WIFI_RSSI: b"",
     const.Cmd.READ_WIFI_RSSI: bytes([176]),
     const.Cmd.READ_FIRMWARE_VERSION: b"1.9.04",
     const.Cmd.READ_PLATFORM_ID: b"esp32",
@@ -180,6 +179,7 @@ class ClientTests(unittest.IsolatedAsyncioTestCase):
         codes = [write[0] for write in connection.client.writes]
         self.assertNotIn(const.Cmd.READ_PLATFORM_ID, codes)
         self.assertNotIn(const.Cmd.READ_CHECKUP, codes)
+        self.assertNotIn(const.Cmd.WRITE_EAP_AUTHENTICATION, codes)
 
     async def test_reads_rev1_platform_checkup_and_firmware_versions(self) -> None:
         connection.client = FakeBleakClient(

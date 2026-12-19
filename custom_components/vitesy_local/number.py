@@ -19,7 +19,8 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     coordinator: VitesyCoordinator = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([VitesyInternalLeds(coordinator)])
+    if coordinator.supports_writes:
+        async_add_entities([VitesyInternalLeds(coordinator)])
 
 
 class VitesyInternalLeds(VitesyEntity, NumberEntity):

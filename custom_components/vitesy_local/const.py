@@ -19,8 +19,9 @@ MANUFACTURER: Final = "Vitesy"
 #: ``status 0, error 1``.
 MAX_FAN_SPEED: Final = 100
 
-SERVICE_RAW_REQUEST: Final = "raw_request"
-SERVICE_WIFI_CREDENTIALS: Final = "wifi_credentials"
+#: The only device/firmware combination whose writes are verified on hardware.
+#: Other models and firmware versions stay read-only.
+VERIFIED_WRITE_FIRMWARE: Final = "1.9.04"
 
 EVENT_RAW_RESPONSE: Final = "vitesy_local_raw_response"
 
@@ -31,7 +32,7 @@ DATA_CHARACTERISTIC_UUID: Final = "09bf2c52-d1d9-c0b7-4145-475964544307"
 
 
 class Cmd:
-    """Command codes, decimal, exactly as in the APK (see docs/protocol.md)."""
+    """Command codes, decimal, as used by the Vitesy app."""
 
     SENSORS = 166
 
@@ -87,7 +88,6 @@ class Cmd:
 
     WRITE_WIFI_BSSID = 88
     READ_WIFI_BSSID = 216
-    REFRESH_WIFI_RSSI = 89
     READ_WIFI_RSSI = 217
 
     WRITE_LEDS_N1 = 18
@@ -124,7 +124,7 @@ class Cmd:
     READ_CATEGORY_ID = 230
 
 
-# Device families and revisions, mirroring core/src/protocol.rs.
+# Device families and revisions.
 FAMILY_NATEDE = "natede"
 FAMILY_ETERIA = "eteria"
 FAMILY_SMEG = "smeg_hood_monitor"

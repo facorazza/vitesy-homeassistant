@@ -1,18 +1,23 @@
 # Vitesy Local for Home Assistant
 
 A local-only custom integration for Vitesy BLE devices. It uses Home
-Assistant's Bluetooth stack and never contacts a Vitesy server.
+Assistant's Bluetooth stack and never contacts a Vitesy server. Requires Home
+Assistant 2024.12 or newer.
 
 ## HACS installation
 
-This repository is a HACS custom repository. HACS does not ship it by default,
-so add it once:
+Vitesy Local is available from the HACS default repository:
 
 1. Open **HACS → Integrations**.
-2. Open the menu (⋮) and choose **Custom repositories**.
-3. Add `https://github.com/facorazza/vitesy-homeassistant` with category **Integration**.
-4. Search for **Vitesy Local** in HACS and install it.
-5. Restart Home Assistant.
+2. Search for **Vitesy Local** and install it.
+3. Restart Home Assistant.
+
+If it does not appear in your version of HACS, add it as a custom repository
+first:
+
+1. Open **HACS → Integrations** and choose **Custom repositories** from the menu (⋮).
+2. Add `https://github.com/facorazza/vitesy-homeassistant` with category **Integration**.
+3. Search for **Vitesy Local**, install it, and restart Home Assistant.
 
 Updates are then delivered through HACS like any other custom integration.
 
@@ -66,8 +71,8 @@ the device is asleep, it reconnects on the next poll after it advertises again.
 | Platform | Entity | Notes |
 | --- | --- | --- |
 | `sensor` | Temperature, humidity, CO2, CO, VOC, dust | Decoded from command 166 |
-| `fan` | Fan | Percentage, 0-100 |
-| `number` | Internal LED brightness | 0-100 |
+| `fan` | Fan | Natede R0 firmware 1.9.04 only; percentage 0-100 |
+| `number` | Internal LED brightness | Natede R0 firmware 1.9.04 only; 0-100 |
 | `binary_sensor` | Wi-Fi connected | Command 218 |
 | `sensor` | Fan speed, LED brightness, system state, Wi-Fi SSID/RSSI/BSSID, firmware, bootloader, platform id | Diagnostic |
 | `sensor` | Battery | Shelfy only |
@@ -75,11 +80,22 @@ the device is asleep, it reconnects on the next poll after it advertises again.
 A Natede R0 does not implement checkup (137) or platform id (142), so the
 integration does not send those commands to it.
 
+### Verified writes
+
+Writable entities are only created for combinations that have been verified on
+hardware:
+
+| Device | Firmware | Verified writes | Observed effect |
+| --- | --- | --- | --- |
+| Natede R0 | 1.9.04 | Fan speed 0-100 %, internal LED brightness 0-100 % | Writes apply to the device; fan speeds of 101 % and above are rejected with an error |
+
+All other models and firmware versions expose fan speed and LED brightness as
+read-only diagnostic sensors.
+
 ## Protocol
 
-`protocol.py` mirrors `core/src/{frame,commands,decode,device}.rs` and has no
-Home Assistant dependency. Keep the two in sync when a command or payload
-layout changes.
+`protocol.py` implements the BLE wire protocol and has no Home Assistant
+dependency.
 
 The tests use only the standard library:
 
@@ -92,7 +108,6 @@ python3 -m unittest discover -s tests
 - One BLE connection per device; Home Assistant's adapter must be able to reach
   the device.
 - Wi-Fi credential writes and firmware flashing are not exposed as entities.
-  Use the CLI for provisioning and diagnostics.
 - Sensor values are polled; the device also streams them, but the integration
   uses request/response to keep one outstanding command at a time.
 

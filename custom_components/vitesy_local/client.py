@@ -237,7 +237,6 @@ class VitesyBleClient:
         )
         data.wifi_bssid = await self._read_bssid()
 
-        await self._optional(Cmd.REFRESH_WIFI_RSSI)
         data.wifi_rssi = await self._read_value(
             Cmd.READ_WIFI_RSSI,
             lambda payload: decode_single_byte(payload, "Wi-Fi RSSI"),

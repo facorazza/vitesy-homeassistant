@@ -30,7 +30,7 @@ and no outbound traffic.
 
 ## Requirements
 
-- Home Assistant 2024.6 or newer
+- Home Assistant 2024.12 or newer
 - A Bluetooth adapter or ESPHome Bluetooth proxy managed by Home Assistant
 - Only one BLE connection per device: disconnect the official app first
 

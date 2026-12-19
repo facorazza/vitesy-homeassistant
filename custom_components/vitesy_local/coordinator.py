@@ -21,6 +21,7 @@ from .const import (
     DEVICE_TYPE_NAMES,
     FAMILY_NATEDE,
     REVISION_R0,
+    VERIFIED_WRITE_FIRMWARE,
 )
 from .protocol import ProtocolError
 
@@ -56,6 +57,15 @@ class VitesyCoordinator(DataUpdateCoordinator[VitesyData]):
     @property
     def is_natede_r0(self) -> bool:
         return self.device_type == (FAMILY_NATEDE, REVISION_R0)
+
+    @property
+    def supports_writes(self) -> bool:
+        """Whether this device is a verified target for the writable entities."""
+        return (
+            self.is_natede_r0
+            and self.data is not None
+            and self.data.firmware == VERIFIED_WRITE_FIRMWARE
+        )
 
     async def _async_update_data(self) -> VitesyData:
         try:

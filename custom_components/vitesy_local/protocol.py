@@ -1,9 +1,7 @@
 """Vitesy BLE wire protocol, pure Python.
 
-This mirrors the Rust protocol core in ``core/`` (see docs/protocol.md). It
-has no Home Assistant or Bluetooth dependency so it can be unit-tested with
-the standard library. Keep it in sync with
-``core/src/{frame,commands,decode,device}.rs``.
+It has no Home Assistant or Bluetooth dependency so it can be unit-tested with
+the standard library.
 
 Requests on the wire::
 
