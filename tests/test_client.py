@@ -68,8 +68,12 @@ class Connection:
         assert self.client is not None
         return self.client
 
-    def ble_device(self, _hass, _address, connectable: bool = True):
-        return BLEDevice() if self.device_available else None
+    def ble_device(self, _hass, address, connectable: bool = True):
+        # Home Assistant looks up the address exactly, and adapters report it
+        # in uppercase.
+        if not self.device_available or address != address.upper():
+            return None
+        return BLEDevice()
 
 
 connection = Connection()
@@ -171,7 +175,7 @@ class ClientTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(data.wifi_connected)
         self.assertEqual(data.wifi_ssid, "Casa")
         self.assertEqual(data.wifi_bssid, "aa:bb:cc:dd:ee:ff")
-        self.assertEqual(data.wifi_rssi, 176)
+        self.assertEqual(data.wifi_rssi, -80)
         self.assertEqual(data.firmware, "1.9.04")
         self.assertIsNone(data.platform_id)
         self.assertIsNone(data.checkup)

@@ -36,6 +36,7 @@ from .protocol import (
     decode_mac_address,
     decode_message,
     decode_sensors,
+    decode_signed_byte,
     decode_single_byte,
     decode_system_state,
     encode_request,
@@ -87,7 +88,7 @@ class VitesyBleClient:
     def _ble_device(self) -> BLEDevice:
         """Ask Home Assistant's Bluetooth stack for the best adapter route."""
         device = bluetooth.async_ble_device_from_address(
-            self._hass, self._address, connectable=True
+            self._hass, self._address.upper(), connectable=True
         )
         if device is None:
             raise BleakError(f"{self._address} is not in range")
@@ -239,7 +240,7 @@ class VitesyBleClient:
 
         data.wifi_rssi = await self._read_value(
             Cmd.READ_WIFI_RSSI,
-            lambda payload: decode_single_byte(payload, "Wi-Fi RSSI"),
+            lambda payload: decode_signed_byte(payload, "Wi-Fi RSSI"),
         )
 
         if self._firmware is None:

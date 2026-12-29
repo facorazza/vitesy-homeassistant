@@ -5,7 +5,7 @@ from __future__ import annotations
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory, PERCENTAGE
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import DOMAIN
@@ -21,6 +21,21 @@ async def async_setup_entry(
     coordinator: VitesyCoordinator = hass.data[DOMAIN][entry.entry_id]
     if coordinator.supports_writes:
         async_add_entities([VitesyInternalLeds(coordinator)])
+        return
+    if not coordinator.is_natede_r0:
+        return
+
+    # The firmware is read during the first poll. If that read timed out, add
+    # the entity as soon as a later poll reports the verified version.
+    @callback
+    def _async_add_when_verified() -> None:
+        if not coordinator.supports_writes:
+            return
+        unsub()
+        async_add_entities([VitesyInternalLeds(coordinator)])
+
+    unsub = coordinator.async_add_listener(_async_add_when_verified)
+    entry.async_on_unload(unsub)
 
 
 class VitesyInternalLeds(VitesyEntity, NumberEntity):

@@ -258,6 +258,14 @@ class DecoderTests(unittest.TestCase):
         self.assertEqual(network["bssid"], "aa:bb:cc:dd:ee:ff")
         self.assertFalse(network["protected"])
 
+    def test_signed_byte_rssi(self) -> None:
+        self.assertEqual(p.decode_signed_byte(bytes([176]), "RSSI"), -80)
+        self.assertEqual(p.decode_signed_byte(bytes([0xA0]), "RSSI"), -96)
+        self.assertEqual(p.decode_signed_byte(bytes([127]), "RSSI"), 127)
+        self.assertEqual(p.decode_signed_byte(bytes([0]), "RSSI"), 0)
+        with self.assertRaises(p.ProtocolError):
+            p.decode_signed_byte(b"", "RSSI")
+
     def test_eteria_leds(self) -> None:
         self.assertEqual(
             p.decode_eteria_leds(bytes([4, 1, 2, 3])),

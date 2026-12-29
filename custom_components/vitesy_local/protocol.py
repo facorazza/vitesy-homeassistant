@@ -522,7 +522,7 @@ def decode_access_point(payload: bytes) -> dict[str, object]:
     security = LEGACY_SECURITY_NAMES.get(payload[0])
     if security is None:
         raise ProtocolError(f"unknown legacy Wi-Fi security code {payload[0]}")
-    signed_rssi = payload[1] - 256 if payload[1] > 127 else payload[1]
+    signed_rssi = signed_byte(payload[1])
     return {
         "ssid": _decode_string(payload[2:]),
         "security": security,
@@ -539,7 +539,7 @@ def decode_access_point_info(payload: bytes) -> dict[str, object]:
     security = REV1_SECURITY_NAMES.get(payload[0])
     if security is None:
         raise ProtocolError(f"unknown Wi-Fi security code {payload[0]}")
-    signed_rssi = payload[1] - 256 if payload[1] > 127 else payload[1]
+    signed_rssi = signed_byte(payload[1])
     return {
         "ssid": "",
         "security": security,
@@ -572,6 +572,15 @@ def decode_single_byte(payload: bytes, what: str) -> int:
     if len(payload) < 1:
         raise ProtocolError(f"{what} payload truncated")
     return payload[0]
+
+
+def signed_byte(value: int) -> int:
+    """Two's complement for a single byte, so 176 reads as -80."""
+    return value - 256 if value > 127 else value
+
+
+def decode_signed_byte(payload: bytes, what: str) -> int:
+    return signed_byte(decode_single_byte(payload, what))
 
 
 def decode_boolean(payload: bytes, what: str) -> bool:
