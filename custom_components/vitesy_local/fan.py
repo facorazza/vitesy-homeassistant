@@ -27,16 +27,20 @@ async def async_setup_entry(
         return
 
     # The firmware is read during the first poll. If that read timed out, add
-    # the fan as soon as a later poll reports the verified version.
+    # the fan as soon as a later poll reports the verified version. The
+    # listener stays registered until unload; coordinator unsubscribe is not
+    # idempotent.
+    added = False
+
     @callback
     def _async_add_when_verified() -> None:
-        if not coordinator.supports_writes:
+        nonlocal added
+        if added or not coordinator.supports_writes:
             return
-        unsub()
+        added = True
         async_add_entities([VitesyFan(coordinator)])
 
-    unsub = coordinator.async_add_listener(_async_add_when_verified)
-    entry.async_on_unload(unsub)
+    entry.async_on_unload(coordinator.async_add_listener(_async_add_when_verified))
 
 
 class VitesyFan(VitesyEntity, FanEntity):
