@@ -17,12 +17,15 @@ class VitesyEntity(CoordinatorEntity[VitesyCoordinator]):
     def __init__(self, coordinator: VitesyCoordinator, key: str) -> None:
         super().__init__(coordinator)
         self._attr_unique_id = f"{coordinator.address}_{key}"
-        device_info = DeviceInfo(
+        sw_version = (
+            coordinator.data.firmware
+            if coordinator.data is not None and coordinator.data.firmware
+            else None
+        )
+        self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, coordinator.address)},
             name=coordinator.device_name,
             manufacturer=MANUFACTURER,
             model=coordinator.model,
+            sw_version=sw_version,
         )
-        if coordinator.data is not None and coordinator.data.firmware:
-            device_info["sw_version"] = coordinator.data.firmware
-        self._attr_device_info = device_info
